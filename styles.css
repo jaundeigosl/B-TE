@@ -1,0 +1,566 @@
+/* --- VARIABLES Y RESET --- */
+:root {
+    --primary: #00B5A2;      /* Verde oscuro del diseño */
+    --primary-light: #E6F2F0; /* Fondo verde clarito de los iconos */
+    --dark: #333639;         /* Fondo oscuro del hero izquierdo */
+    --text-main: #1A1A1A;    /* Texto casi negro */
+    --text-muted: #666666;   /* Texto gris */
+    --bg-light: #F5F4F0;     /* Fondo beige claro de soluciones */
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+header {
+    width: 100%;
+    height: 80px;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 150px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header nav ul {
+    width: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+header nav ul li { list-style: none; }
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover,
+header nav ul li a.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+#logo { width: 40px; height: 40px; }
+
+#logo-container{
+    display: flex;
+    gap:15px;
+    align-items: center;
+}
+
+#logo-container a{
+    width: 40px;
+    height: 40px;
+}
+
+#logo-container p{
+    font-size:0.7rem;
+    color:#64748b
+}
+
+/* --- BOTONES --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 6px; /* Bordes menos redondeados que antes */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #005a45;
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--dark);
+    color: var(--primary);
+}
+
+.btn-light {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+.text-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --- UTILIDADES --- */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.bg-light { background-color: var(--bg-light); }
+
+.section {
+    padding: 80px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.section-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: var(--text-main);
+}
+
+/* --- HERO (Dividido 50/50) --- */
+/* --- HERO (Con efecto fundido/diluido) --- */
+#hero {
+    position: relative; /* Importante para contener la imagen */
+    display: flex;
+    align-items: center;
+    height: calc(100vh - 80px);
+    min-height: 500px;
+    background-color: var(--dark); /* Color base de todo el bloque */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Mantiene el texto por encima de la imagen */
+    width: 50%;
+    padding: 5% 5% 5% 10%;
+    color: var(--white);
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #CCCCCC;
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+
+/* --- PROPUESTA DE VALOR (Iconos sin tarjeta) --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.feature-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- SOLUCIONES INTEGRALES (Tarjetas con imagen) --- */
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.top-border-green{
+    border-top: 4px solid var(--primary);
+}
+
+.top-border-dark{ 
+    border-top: 4px solid var(--dark); 
+}
+
+.solution-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.solution-image {
+    height: 200px;
+    width: 100%;
+}
+
+.solution-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.solution-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.solution-content img{
+    height: 60px;
+    width: 60px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.solution-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.solution-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Empuja el enlace hacia abajo */
+}
+
+/* --- TIMELINE MINIMALISTA --- */
+.timeline-minimal {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 20px; /* Mitad de la altura del círculo */
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background-color: #EAEAEA;
+    z-index: 0;
+}
+
+.timeline-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.step-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 10px var(--white); /* Para cortar la línea gris */
+}
+
+.timeline-step h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.timeline-step p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* socios comerciales */
+
+.partner-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #f1f5f9;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.partner-card  img{
+    width: 150px;
+}
+
+/* Contenedor principal del carrusel */
+.container-carrousel {
+    width: 100%;
+    overflow: hidden; /* Esconde lo que sale de los bordes */
+    padding: 20px 0;
+    position: relative;
+}
+
+/* La cinta que contiene las tarjetas */
+.carousel-track {
+    display: flex;
+    width: max-content; /* Se ajusta al ancho de todas las tarjetas juntas */
+    animation: scroll 30s linear infinite; /* Movimiento continuo */
+}
+
+/* Animación de desplazamiento */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Se mueve exactamente la mitad */
+}
+
+/* Pausar al pasar el mouse */
+.container-carrousel:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+
+
+/* --- CTA FINAL --- */
+#cta-minimal {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 80px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+#cta-minimal h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+#cta-minimal p {
+    margin-bottom: 30px;
+    color: #E6F2F0;
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 40px 5%;
+    border-top: 1px solid #EAEAEA;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-brand h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-brand div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.footer-brand div a{
+    text-decoration: none;
+    color: black;
+}
+
+.footer-brand{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+#logo-footer{
+    width: 100px; height: 100px;
+}
+
+/* --- ANIMACIONES --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* --- MENU HAMBURGUESA --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001; /* Para que quede encima de todo */
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-main);
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+/* --- RESPONSIVE BÁSICO Y MENÚ MÓVIL --- */
+@media (max-width: 992px) {
+    /* Ajustes generales del header */
+    header { 
+        justify-content: space-between; 
+        padding: 0 5%; 
+        gap: 0; /* Quitamos el gap gigante de 150px en móvil */
+    }
+
+    /* Mostramos el icono de hamburguesa */
+    .hamburger { 
+        display: flex; 
+    }
+
+    /* Ocultamos y rediseñamos la navegación para móvil */
+    header nav {
+        position: absolute;
+        top: 80px; /* Debajo del header */
+        left: -100%; /* Oculto fuera de la pantalla a la izquierda */
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+        transition: left 0.3s ease; /* Animación de deslizamiento */
+    }
+
+    /* Clase que se activa con JavaScript */
+    header nav.active {
+        left: 0; /* El menú entra a la pantalla */
+    }
+
+    /* Convertimos la lista horizontal en vertical */
+    header nav ul {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 20px;
+    }
+
+    header nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    header nav ul li a {
+        display: block;
+        padding: 10px;
+        font-size: 1.1rem;
+    }
+
+    /* Animación: Transformar la hamburguesa en una "X" al darle click */
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0; /* La barra del medio desaparece */
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* --- Los otros ajustes que ya tenías --- */
+    #hero { flex-direction: column; height: auto; }
+    .hero-content, .hero-image { flex: none; min-height: 400px; width: 100%; padding: 40px 20px; }
+    .timeline-line { display: none; }
+    .timeline-minimal { flex-direction: column; gap: 40px; }
+    .footer-container { flex-direction: column; }
+    .footer-brand{flex-direction: column; gap: 15px;}
+    .footer-brand div{display: grid; grid-template-rows: 1fr; grid-template-columns:  2fr 10fr;}
+    .footer-brand div i{
+        min-width: 60px;
+    }
+}

@@ -1,0 +1,171 @@
+#hero-interior {
+    padding: 100px 20px 80px;
+    margin-top: 0;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: black;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-image {
+    width: 100%; /* Ocupa el 65% derecho de la pantalla */ 
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    min-height: 600px;
+}
+
+.hero-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* 🔹 Grid de Servicios */
+.services-grid {
+    display: grid;
+    /* CAMBIO: Usar auto-fill evita que una tarjeta huérfana se estire exageradamente */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Tarjetas de Servicio */
+.service-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid transparent;
+    
+    /* CAMBIO: Convertimos la tarjeta en flex para forzar que el contenido se distribuya bien */
+    display: flex;
+    flex-direction: column;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.service-content img{
+    height: 160px;
+    width: 160px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.border-green{
+    border: 4px solid var(--primary);
+}
+
+.border-dark{ 
+    border: 4px solid var(--dark); 
+}
+
+
+.service-card h3 {
+    font-size: 1.5rem;
+    color: #333639;
+    margin: 20px 0;
+}
+
+/* 🔹 Listas personalizadas con Checkmarks */
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    /* CAMBIO: Empuja la lista para llenar el espacio si otra tarjeta es más alta */
+    flex-grow: 1; 
+}
+
+.service-list li {
+    display: flex;
+    /* CAMBIO: flex-start hace que el check se quede en la primera línea si el texto baja a otra línea */
+    align-items: flex-start; 
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* Estilo del icono (checkmark) */
+.service-list li svg {
+    width: 28px;
+    height: 28px;
+    color: #2e7d32;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+/* 🔹 Caja de Valor Agregado */
+.value-added-box {
+    padding: 40px 20px;
+    border-radius: 12px;
+    background: var(--dark);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.section-title-services {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.section-subtitle-services{
+    max-width: 800px; 
+    margin: 0 auto;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: white;
+}
+
+@media (max-width:800px){
+    .hero-image{
+        background-image: url('../../images/banners/Servicios_Banners\ 800x800.png');
+    }
+    .hero-title {
+        font-size: 2.3rem;
+        margin-top: 10px;
+    }
+    .hero-servicios-content{
+        padding-top: 70px;
+        padding-bottom: 40px;
+    }
+}
+
+@media (min-width:700px){
+    .hero-image{
+        background-image: url('../../images/banners/Servicios_Banners\ 1920x600.png');
+    }
+}

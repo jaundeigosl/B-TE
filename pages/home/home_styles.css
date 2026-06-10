@@ -1,0 +1,246 @@
+/* La imagen ahora flota en el lado derecho */
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 55%; /* Ocupa el 65% derecho de la pantalla */
+    background-image: url('../../images/edificios.webp'); 
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+/* El truco mágico: Un degradado que oculta el borde duro */
+.hero-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Va desde el gris oscuro (#333639) a transparente, fundiéndose con el fondo */
+    background: linear-gradient(to right, #333639 0%, rgba(51, 54, 57, 0) 50%);
+}
+
+/* --- PROPUESTA DE VALOR (Iconos sin tarjeta) --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.feature-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- SOLUCIONES INTEGRALES (Tarjetas con imagen) --- */
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.top-border-green{
+    border-top: 4px solid var(--primary);
+}
+
+.top-border-dark{ 
+    border-top: 4px solid var(--dark); 
+}
+
+.solution-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.solution-image {
+    height: 200px;
+    width: 100%;
+}
+
+.solution-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.solution-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.solution-content img{
+    height: 60px;
+    width: 60px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.solution-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.solution-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Empuja el enlace hacia abajo */
+}
+
+/* --- TIMELINE MINIMALISTA --- */
+.timeline-minimal {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 20px; /* Mitad de la altura del círculo */
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background-color: #EAEAEA;
+    z-index: 0;
+}
+
+.timeline-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.step-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 10px var(--white); /* Para cortar la línea gris */
+}
+
+.timeline-step h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.timeline-step p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* socios comerciales */
+
+.partner-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #f1f5f9;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.partner-card  img{
+    width: 150px;
+}
+
+/* Contenedor principal del carrusel */
+.container-carrousel {
+    width: 100%;
+    overflow: hidden; /* Esconde lo que sale de los bordes */
+    padding: 20px 0;
+    position: relative;
+}
+
+/* La cinta que contiene las tarjetas */
+.carousel-track {
+    display: flex;
+    width: max-content; /* Se ajusta al ancho de todas las tarjetas juntas */
+    animation: scroll 30s linear infinite; /* Movimiento continuo */
+}
+
+/* Animación de desplazamiento */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Se mueve exactamente la mitad */
+}
+
+/* Pausar al pasar el mouse */
+.container-carrousel:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+
+
+/* --- CTA FINAL --- */
+#cta-minimal {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 80px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+#cta-minimal h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+#cta-minimal p {
+    margin-bottom: 30px;
+    color: #E6F2F0;
+}

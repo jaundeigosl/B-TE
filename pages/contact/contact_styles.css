@@ -1,0 +1,153 @@
+/* --- CONTENEDOR DEL FORMULARIO --- */
+.contact-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--primary);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+}
+
+/* --- WHATSAPP FLOTANTE --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366; /* Color oficial de WhatsApp */
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-float .tooltip {
+    position: absolute;
+    right: 75px;
+    background: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.whatsapp-float:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .contact-wrapper {
+        padding: 25px;
+    }
+}
+
+/* --- Estilos para los Mensajes de Contacto --- */
+
+/* Contenedor principal de mensajes, oculto por defecto */
+.message-container {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px; /* Bordes suaves */
+    font-size: 1rem;
+    font-weight: 500;
+    border: 1px solid transparent; /* Borde base transparente */
+    display: none; /* Oculto hasta que haya mensaje */
+}
+
+/* Estilos comunes para las alertas (como los fondos) */
+.alert {
+    /* Aquí podrías añadir un ligero box-shadow o estilos generales */
+}
+
+/* Estilo para mensajes de ÉXITO (verde) */
+.alert-success {
+    background-color: #e6fffa; /* Verde muy suave de fondo */
+    color: #1a7f64; /* Texto verde oscuro legible */
+    border-color: #b2f5ea; /* Borde verde claro */
+}
+
+/* Estilo para mensajes de ERROR (rojo) */
+.alert-error {
+    background-color: #fff5f5; /* Rojo muy suave de fondo */
+    color: #c53030; /* Texto rojo oscuro legible */
+    border-color: #feb2b2; /* Borde rojo claro */
+}
+
+/* Asegura que el mensaje sea visible en el fondo oscuro de tu sección principal */
+.section.bg-dark .message-container {
+    color: #333333; /* Texto oscuro para contraste sobre fondos claros de mensajes */
+}
+
+/* Reduce la opacidad cuando el botón está deshabilitado */
+.btn:disabled {
+    opacity: 0.7;
+    pointer-events: none; /* Previene clics a nivel de CSS por seguridad extra */
+}

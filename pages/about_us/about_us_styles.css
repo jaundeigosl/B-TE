@@ -1,0 +1,169 @@
+/* --- HERO NOSOTROS --- */
+#hero-nosotros {
+    padding: 120px 5%;
+    background-color: var(--dark);
+}
+
+.hero-nosotros-content {
+    width: 100%;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-align: center;
+
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.lead-text {
+    font-size: 1.25rem;
+    color: black;
+    line-height: 1.8;
+}
+
+#hero-interior {
+  background-color: var(--primary);
+  padding: 100px 20px 80px;
+  margin-top: 0;
+}
+
+.hero-image {
+    width: 100%; /* Ocupa el 65% derecho de la pantalla */ 
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    min-height: 600px;
+}
+
+.hero-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* --- CONCEPTO GRID --- */
+.top-border-green{
+    border-top: 4px solid var(--primary);
+}
+
+.top-border-dark{ 
+    border-top: 4px solid var(--dark); 
+}
+
+
+.concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.concept-text h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+.concept-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* --- MISIÓN Y VISIÓN --- */
+.mv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.mv-card {
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.mv-card h3 {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    color: var(--primary);
+}
+
+.mv-card p {
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+/* --- CREENCIAS --- */
+.beliefs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.belief-item {
+    background: #fff;
+    padding: 30px;
+    border-bottom: 3px solid var(--primary);
+    transition: transform 0.3s;
+}
+
+.belief-item:hover {
+    transform: translateY(-10px);
+}
+
+.belief-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.belief-item p {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .concept-grid, .mv-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:700px){
+    .hero-image{
+        background-image: url('../../images/banners/Nosotros_Banners\ 800x800.png');
+    }
+    .hero-title {
+        font-size: 2.3rem;
+        margin-top: 10px;
+    }
+
+    .hero-nosotros-content{
+        padding-top: 70px;
+        padding-bottom: 40px;
+    }
+}
+
+@media (min-width:700px){
+    .hero-image{
+        background-image: url('../../images/banners/Nosotros_Banners\ 1920x600.png');
+    }
+}
